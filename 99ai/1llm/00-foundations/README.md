@@ -89,6 +89,7 @@
 | `91-code/make_backprop_2x2_figure.py` | 05 篇的分岔计算图（两层各两个神经元，黑权重红梯度） |
 | `91-code/make_model_anatomy.py` | 05 篇的“函数一内部”四步数据流图 |
 | `91-code/make_network_structure.py` | 05 篇的神经网络结构图（1024 → 256 → 75，节点与连线） |
+| `91-code/make_function_two_figures.py` | 05 篇“函数二”两张图：softmax 分数→概率、交叉熵只挑正确那格 |
 | `91-code/make_cosine_figures.py` | 02 篇的四张余弦配图 |
 | `91-code/make_overview_figure.py` | 本页的全景链图 |
 
