@@ -10,6 +10,7 @@ from matplotlib.patches import FancyBboxPatch
 
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei"]
 plt.rcParams["axes.unicode_minus"] = False
+plt.rcParams["svg.fonttype"] = "path"
 
 BLUE, ORANGE, RED, GREEN = "#2b6cb0", "#dd6b20", "#c53030", "#2f855a"
 FILL_B, FILL_O, FILL_R, FILL_G = "#ebf4ff", "#fffaf0", "#fff5f5", "#f0fff4"
@@ -98,6 +99,8 @@ ax.text(7.5, 0.82, "更新（学习率 0.01）：$w_2 \\leftarrow 0.5 - 0.01 \\t
 ax.text(0.25, 0.82, "改参数", ha="left", va="center", fontsize=11.5, color=GREEN, weight="bold")
 
 plt.tight_layout()
+plt.savefig(r"D:\mycloud\0pnbase\kb-main\99ai\1llm\assets\backprop-two-layer.svg",
+            bbox_inches="tight", facecolor="white")
 plt.savefig(r"D:\mycloud\0pnbase\kb-main\99ai\1llm\assets\backprop-two-layer.png",
             bbox_inches="tight", facecolor="white")
 print("saved: assets/backprop-two-layer.png")

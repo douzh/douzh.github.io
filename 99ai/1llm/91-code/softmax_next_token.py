@@ -6,7 +6,7 @@
   2. 贪心解码 6 步，看它是否真的吐出"疑是地上霜"
   3. 打印不同温度下的分布变化
 
-笔记 00-foundations/02 正文里的数字就是这个脚本的真实输出。
+笔记 00-foundations/03、04 正文里的数字就是这个脚本的真实输出。
 
 运行：
     & "C:\\Users\\douzh\\.pyenv\\pyenv-win\\versions\\3.12.8\\python.exe" `

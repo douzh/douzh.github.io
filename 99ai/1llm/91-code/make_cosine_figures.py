@@ -1,5 +1,5 @@
 """
-生成 00-foundations/01 篇「余弦相似度」的配图。
+生成 00-foundations/02 篇「余弦相似度」的配图。
 
 运行：
     $py = "C:\\Users\\douzh\\.pyenv\\pyenv-win\\versions\\3.12.8\\python.exe"
@@ -21,6 +21,7 @@ from matplotlib.patches import Arc
 
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei"]
 plt.rcParams["axes.unicode_minus"] = False
+plt.rcParams["svg.fonttype"] = "path"
 
 OUT = r"D:\mycloud\0pnbase\kb-main\99ai\1llm\assets"
 os.makedirs(OUT, exist_ok=True)
@@ -86,6 +87,7 @@ def fig_angle():
         ax.spines[s].set_visible(False)
 
     fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "cos-angle.svg"), bbox_inches="tight")
     fig.savefig(os.path.join(OUT, "cos-angle.png"), bbox_inches="tight")
     plt.close(fig)
 
@@ -134,6 +136,7 @@ def fig_curve():
     ax.grid(alpha=0.15, linestyle=":")
 
     fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "cos-curve.svg"), bbox_inches="tight")
     fig.savefig(os.path.join(OUT, "cos-curve.png"), bbox_inches="tight")
     plt.close(fig)
 
@@ -181,6 +184,7 @@ def fig_length():
     ax.axis("off")
 
     fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "cos-length.svg"), bbox_inches="tight")
     fig.savefig(os.path.join(OUT, "cos-length.png"), bbox_inches="tight")
     plt.close(fig)
 
@@ -212,6 +216,7 @@ def fig_highdim():
         ax.spines[s].set_visible(False)
 
     fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "cos-highdim.svg"), bbox_inches="tight")
     fig.savefig(os.path.join(OUT, "cos-highdim.png"), bbox_inches="tight")
     plt.close(fig)
 

@@ -421,10 +421,10 @@ GPT-3 有个尴尬的问题：**它很会续写，但不会执行指令**。
 | 历史里的问题 | 对应笔记位置 |
 |---|---|
 | 为什么"一串数字代表意思"是根本 | `00-foundations/01` |
-| 为什么需要 softmax 和交叉熵 | `00-foundations/02` |
-| 为什么"梯度"能教会机器 | `00-foundations/03` |
-| 为什么非线性不可省、为什么会有梯度消失 | `00-foundations/04` |
-| 为什么模型会"背题" | `00-foundations/05` |
+| 为什么需要 softmax 和交叉熵 | `00-foundations/03`、`00-foundations/04` |
+| 为什么"梯度"能教会机器 | `00-foundations/05`、`00-foundations/06` |
+| 为什么非线性不可省、为什么会有梯度消失 | `00-foundations/07` |
+| 为什么模型会"背题" | `00-foundations/08` |
 | 为什么 RNN 被淘汰、注意力赢在哪 | `20-transformer`（待写）|
 | 为什么预训练是分水岭 | `10-llm-basics`、`30-training`（待写）|
 | 为什么 RLHF 让模型"听话" | `30-training`（待写）|
