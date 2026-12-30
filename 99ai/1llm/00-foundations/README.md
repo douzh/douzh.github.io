@@ -84,8 +84,11 @@
 | `91-code/foundations_demo.py` | 全套计算：内积、softmax、梯度下降、反传、MLP |
 | `91-code/softmax_next_token.py` | 03 篇：从"床前明月光"到"疑是地上霜"的六步分布 |
 | `91-code/backprop_two_layer.py` | 05 篇：两层网络的前向、反向、四轮更新，每步中间量都打印 |
-| `91-code/make_backprop_figure.py` | 05 篇的前向/反向计算图 |
+| `91-code/backprop_two_by_two.py` | 05 篇：两层、每层两个神经元的 12 个参数手推（前向 10 → 反向 → 损失 3.29） |
+| `91-code/make_backprop_figure.py` | 05 篇的前向/反向计算图（单链） |
+| `91-code/make_backprop_2x2_figure.py` | 05 篇的分岔计算图（两层各两个神经元，黑权重红梯度） |
 | `91-code/make_model_anatomy.py` | 05 篇的“函数一内部”四步数据流图 |
+| `91-code/make_network_structure.py` | 05 篇的神经网络结构图（1024 → 256 → 75，节点与连线） |
 | `91-code/make_cosine_figures.py` | 02 篇的四张余弦配图 |
 | `91-code/make_overview_figure.py` | 本页的全景链图 |
 
