@@ -7,7 +7,7 @@
 这一层把那个缺口补上，回答四个问题：
 
 1. **文字怎么变成 token**（编号系统）—— `01-分词.md`
-2. **token 怎么变成向量**（embedding）—— `02-embedding原理.md`
+2. **token 怎么变成向量**（embedding）—— `02-向量从哪来.md`
 3. **向量怎么知道先后顺序**（位置编码）—— `03-位置编码.md`
 4. **模型到底在优化什么目标**——为什么“猜下一个词”这么蠢的任务，能长出翻译、写代码、推理 —— `04-语言模型的目标.md`
 
@@ -66,7 +66,7 @@
 | 文件 | 回答什么问题 | 主图 | 读完你应该能 |
 |---|---|---|---|
 | `01-分词.md` | 文字怎么切成 token，词表怎么定 | `tokenizer-bpe`、`tokenizer-zh-cost`、`tokenizer-zh-cover`、`pinyin-syllable` | 手推 BPE 的十步合并；解释模型为什么数不清 strawberry 里有几个 r；用覆盖率与压缩率解释各语言词表为什么落在同一量级 |
-| `02-embedding原理.md` | token ID 怎么变成有语义的向量 | `embedding-lookup`、`embedding-kingqueen`、`embedding-dim` | 说清矩阵形状与参数量；解释 768 这一维是谁定的；解释“国王 − 男人 + 女人”为什么落在王后附近；说清稀疏更新为什么让冷门词学不好 |
+| `02-向量从哪来.md` | token ID 怎么变成有语义的向量 | `embedding-lookup`、`embedding-kingqueen`、`embedding-dim` | 说清矩阵形状与参数量；解释 768 这一维是谁定的；解释“国王 − 男人 + 女人”为什么落在王后附近；说清稀疏更新为什么让冷门词学不好 |
 | `03-位置编码.md` | 为什么需要位置信息，RoPE 在做什么 | `position-permute`、`position-rope` | 用交换实验证明注意力本身无序；手推二维 RoPE 的内积等于 cos((n−m)θ) |
 | `04-语言模型的目标.md` | 为什么“预测下一个词”能带来智能 | `lm-shift`、`lm-sampling` | 写出自回归分解式；说清错位一位怎么把一个窗口变成上万个样本；把采样参数调成想要的效果 |
 | `05-动手：从n-gram到神经语言模型.md` | 亲手跑一个最小的语言模型 | `char-lm-overfit`、`char-lm-data` | 实测 n-gram 与神经 LM 的困惑度差距；判断什么时候必须早停 |
