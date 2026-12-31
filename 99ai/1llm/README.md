@@ -118,7 +118,7 @@
 ├── history.md         # 人工智能七十年：五条路径、四次撞墙、现在的墙
 ├── 00-foundations/    # 阶段 0：从特征到修正（九篇；神经元与神经网络见 07-组合）
 ├── 10-llm-basics/     # 阶段 2：五篇（分词、embedding、位置、目标、动手）
-├── 20-transformer/    # 阶段 3：注意力与架构
+├── 20-transformer/    # 阶段 3：注意力、多头、掩码、残差与归一化、FFN、完整前向、复杂度（七篇，已写 01-02）
 ├── 30-training/       # 阶段 4：预训练、SFT、对齐、微调
 ├── 40-inference/      # 阶段 5：KV cache、量化、部署
 ├── 50-frontier/       # 阶段 6：长上下文、MoE、推理模型
@@ -203,7 +203,7 @@
 | 0 从特征到修正 | 已写笔记 + 已跑实验 | `00-foundations/01-09`（九篇，全部配图） | `foundations_demo.py`、`softmax_next_token.py`、`backprop_two_layer.py`、`bpe_demo.py`、`char_lm_demo.py`（均已跑通） |
 | 1 往机理深处走 | 未开始 | 计划：优化器、正则化、梯度消失、初始化（内容见上文阶段 1） | — |
 | 2 语言模型基础 | 已写笔记 + 已跑实验 | `10-llm-basics/README` 及 `01-05`（五篇，全部配图） | `91-code/bpe_demo.py`、`char_lm_demo.py`、五个出图脚本（均已跑通） |
-| 3 Transformer | 未开始 | — | — |
+| 3 Transformer | 已写笔记 + 已跑实验（2/7 篇） | `20-transformer/README` 及 `01-注意力`、`02-多头`（其余五篇待写） | `91-code/attention_demo.py`、`make_attention_figures.py`（均已跑通） |
 | 4 训练范式 | 未开始 | — | — |
 | 5 推理部署 | 未开始 | — | — |
 | 6 前沿方向 | 未开始 | — | — |
