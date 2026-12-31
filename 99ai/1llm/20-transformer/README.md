@@ -69,13 +69,13 @@ n × 768（每个位置都融合了全句上下文）
 | `01-注意力.md` | 一个位置怎么知道该看谁 | `attn-flow`、`attn-weights`、`attn-sqrtd` | 手算一遍 4 token 的分数→权重→输出；解释为什么必须除以 $\sqrt{d}$ | ✅ |
 | `02-位置编码.md` | 注意力不数第几个，怎么让它数 | `position-schemes`、`position-permute`、`position-rope` | 手算 $d=8$、pos=1 的正弦编码；说清 RoPE 为什么只转角度就表达相对位置 | ✅ |
 | `03-多头.md` | 一份权重表为什么不够 | `attn-multihead` | 证明多头不增加参数；说清 $W_O$ 为什么不能省 | ✅ |
-| `04-掩码.md` | 训练时怎么不让模型偷看后面 | — | 手画因果掩码矩阵；解释为什么只遮上三角 | ⏳ |
-| `05-残差与归一化.md` | 12 层、96 层怎么能叠起来还不崩 | — | 说清 Pre-LN 与 Post-LN 的差别；解释残差为什么救得了深层 | ⏳ |
-| `06-FFN.md` | 注意力之后的那个大矩阵在干什么 | — | 算出 FFN 占了每层参数的 2/3；说清它为什么按位置独立算 | ⏳ |
-| `07-完整前向.md` | 从 token 到 logits 一路的形状账 | — | 把 GPT-2 small 的 1.24 亿参数逐项对上 | ⏳ |
-| `08-复杂度与长上下文.md` | 为什么上下文一长就贵 | — | 算出 $n^2$ 的账单；说清长上下文的三道坎 | ⏳ |
+| `04-掩码.md` | 训练时怎么不让模型偷看后面 | `mask-matrix` | 手画因果掩码矩阵；解释为什么只遮上三角 | ✅ |
+| `05-残差与归一化.md` | 12 层、96 层怎么能叠起来还不崩 | `residual-ln` | 说清 Pre-LN 与 Post-LN 的差别；解释残差为什么救得了深层 | ✅ |
+| `06-FFN.md` | 注意力之后的那个大矩阵在干什么 | `ffn-block` | 算出 FFN 占了每层参数的 2/3；说清它为什么按位置独立算 | ✅ |
+| `07-完整前向.md` | 从 token 到 logits 一路的形状账 | `forward-pipeline` | 把 GPT-2 small 的 1.24 亿参数逐项对上 | ✅ |
+| `08-复杂度与长上下文.md` | 为什么上下文一长就贵 | `context-cost` | 算出 $n^2$ 的账单；说清长上下文的三道坎 | ✅ |
 
-标 ✅ 的三篇已完稿，正文里的每个数字都能在 `91-code/` 里复算；标 ⏳ 的五篇是这一层剩下的路线，正文暂空。
+八篇全部完稿，正文里的每个数字都能在 `91-code/` 里复算。
 
 图都在 `../assets/`，正文引用 `.svg`，同名 `.png` 供直接查看。
 
@@ -93,15 +93,15 @@ n × 768（每个位置都融合了全句上下文）
 
 ## 完成标准
 
-- [ ] 能手算 4 个 token 的注意力：分数 → 缩放 → softmax → 加权，每步形状和数字都对
-- [ ] 能解释 $\sqrt{d}$ 里的 $d$ 是谁，多头时为什么换成 $d_h$
-- [ ] 能证明“换输入顺序，注意力输出只是跟着换位置”，并说清为什么这对语言是问题
-- [ ] 能用乘法证明单头与多头的 $Q/K/V$ 投影参数量相同
-- [ ] 能手画一个 $4 \times 4$ 的因果掩码矩阵，并说明 softmax 之前和之后的区别
-- [ ] 能说清 Pre-LN 和 Post-LN 的排布差别，以及为什么现在主流是 Pre-LN
-- [ ] 能算出 GPT-2 small 每层 FFN 的参数，并说明它为什么是注意力的两倍
-- [ ] 能把 1.24 亿参数逐项拆开对平
-- [ ] 能算出 $n$ 从 2048 到 8192 时注意力计算量的倍数
+- [x] 能手算 4 个 token 的注意力：分数 → 缩放 → softmax → 加权，每步形状和数字都对
+- [x] 能解释 $\sqrt{d}$ 里的 $d$ 是谁，多头时为什么换成 $d_h$
+- [x] 能证明“换输入顺序，注意力输出只是跟着换位置”，并说清为什么这对语言是问题
+- [x] 能用乘法证明单头与多头的 $Q/K/V$ 投影参数量相同
+- [x] 能手画一个 $4 \times 4$ 的因果掩码矩阵，并说明 softmax 之前和之后的区别
+- [x] 能说清 Pre-LN 和 Post-LN 的排布差别，以及为什么现在主流是 Pre-LN
+- [x] 能算出 GPT-2 small 每层 FFN 的参数，并说明它为什么是注意力的两倍
+- [x] 能把 1.24 亿参数逐项拆开对平
+- [x] 能算出 $n$ 从 2048 到 8192 时注意力计算量的倍数
 
 ## 配套代码
 
@@ -110,7 +110,13 @@ n × 768（每个位置都融合了全句上下文）
 | `91-code/attention_demo.py` | 5 段真实输出：4 token 小例子、缩放统计（4 档 $d$ × 是否除 $\sqrt{d}$ × 4000 组）、$d=768$ 饱和说明、多头参数账、$n^2$ 计算量表 |
 | `91-code/make_attention_figures.py` | 出 `assets/attn-flow`、`assets/attn-weights`、`assets/attn-sqrtd`、`assets/attn-multihead` |
 | `91-code/position_demo.py` | 4 段真实输出：正弦编码表与波长、可学习表的参数量、ALiBi 惩罚与 T5 桶、RoPE 四条频率与圈数 |
+| `91-code/mask_demo.py` | 6 段真实输出：分数表、掩码矩阵、遮后的权重（行和 = 1）、不遮的泄漏、白算比例、`-1e9` 在 float16 里溢出 |
+| `91-code/stack_demo.py` | 4 段真实输出：LayerNorm 前后的均值/标准差、96 层四种排布的 std 与相邻层余弦、扰动放大倍数、归一化参数账 |
+| `91-code/ffn_demo.py` | 4 段真实输出：FFN 参数与占比、逐行单独算 = 整批算、GeLU/ReLU 数值表、算力交叉点 |
+| `91-code/params_demo.py` | GPT-2 small 逐项参数（每层拆到矩阵）、三堆占比、对官方 124,439,808 差 0 |
+| `91-code/context_cost_demo.py` | 5 段真实输出：每层算力表、翻倍倍数、KV cache、分数表显存、三道坎 |
 | `91-code/make_position_figures.py` | 出 `assets/position-permute`、`assets/position-rope` |
 | `91-code/make_position_schemes_figure.py` | 出 `assets/position-schemes`（2×2 四面板） |
+| `91-code/make_transformer_figures.py` | 出 `assets/mask-matrix`、`assets/residual-ln`、`assets/ffn-block`、`assets/forward-pipeline`、`assets/context-cost` |
 
-这些脚本跑完都在 1 秒内。**正文里出现的每一个注意力、位置编码数字，都能在这些输出里找到原样的一行。**
+这些脚本跑完都在 1 秒内（出图脚本约 1 分钟）。**正文里出现的每一个注意力、位置编码、掩码、残差、FFN、参数、复杂度的数字，都能在这些输出里找到原样的一行。**

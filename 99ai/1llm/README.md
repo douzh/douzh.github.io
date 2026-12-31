@@ -205,7 +205,7 @@
 | 0 从特征到修正 | 已写笔记 + 已跑实验 | `00-foundations/01-09`（九篇，全部配图） | `foundations_demo.py`、`softmax_next_token.py`、`backprop_two_layer.py`、`bpe_demo.py`、`char_lm_demo.py`（均已跑通） |
 | 1 往机理深处走 | 未开始 | 计划：优化器、正则化、梯度消失、初始化（内容见上文阶段 1） | — |
 | 2 语言模型基础 | 已写笔记 + 已跑实验 | `10-llm-basics/README` 及 `01-04`（四篇，全部配图） | `91-code/bpe_demo.py`、`char_lm_demo.py`、五个出图脚本（均已跑通） |
-| 3 Transformer | 已写笔记 + 已跑实验（3/8 篇） | `20-transformer/README` 及 `01-注意力`、`02-位置编码`、`03-多头`（其余五篇待写） | `91-code/attention_demo.py`、`position_demo.py`、五个出图脚本（均已跑通） |
+| 3 Transformer | 已写笔记 + 已跑实验（8/8 篇） | `20-transformer/README` 及 `01-注意力` 至 `08-复杂度与长上下文`（八篇，全部配图） | `91-code/attention_demo.py`、`position_demo.py`、`mask_demo.py`、`stack_demo.py`、`ffn_demo.py`、`params_demo.py`、`context_cost_demo.py`、六个出图脚本（均已跑通） |
 | 4 训练范式 | 未开始 | — | — |
 | 5 推理部署 | 未开始 | — | — |
 | 6 前沿方向 | 未开始 | — | — |
