@@ -4,18 +4,19 @@
 
 `../00-foundations` 讲完了“给定一串数字之后怎么算”：内积、余弦、softmax、梯度、反向传播。但它开头就留了一句“这些数字是模型自己学出来的”，然后就没管了。
 
-这一层把那个缺口补上，回答四个问题：
+这一层把那个缺口补上，回答三个问题，再把它们拼起来跑一遍：
 
 1. **文字怎么变成 token**（编号系统）—— `01-分词.md`
 2. **token 怎么变成向量**（embedding）—— `02-向量从哪来.md`
-3. **向量怎么知道先后顺序**（位置编码）—— `03-位置编码.md`
-4. **模型到底在优化什么目标**——为什么“猜下一个词”这么蠢的任务，能长出翻译、写代码、推理 —— `04-语言模型的目标.md`
+3. **模型到底在优化什么目标**——为什么“猜下一个词”这么蠢的任务，能长出翻译、写代码、推理 —— `03-语言模型的目标.md`
 
-第五篇 `05-动手：从n-gram到神经语言模型.md` 把前四篇拼成一次真能跑通的训练。
+第四篇 `04-动手：从n-gram到神经语言模型.md` 把前三篇拼成一次真能跑通的训练。
+
+还有一件事不在这一层：**向量怎么知道谁在前谁在后**（位置编码）。它是专门给注意力打的补丁——注意力一次看全、不数第几个，所以必须额外告诉它顺序。注意力在阶段 3，位置编码就紧跟在其后：`../20-transformer/02-位置编码.md`。
 
 ## 和 00 一样的一套骨架
 
-五篇都按同一个节奏写，顺序不要跳：
+四篇都按同一个节奏写，顺序不要跳：
 
 | 块 | 作用 |
 |---|---|
@@ -42,7 +43,7 @@
    │  ③ 查 embedding 矩阵
    ▼
 5 × 768 的矩阵                        ← 向量（这一层从“数字”变成“有语义的数字”）
-   │  ④ 加位置信息
+   │  ④ 加位置信息（阶段 3，紧跟注意力）
    ▼
 5 × 768（每个向量已带上“我是第几个”）
    │  ⑤ Transformer 若干层（阶段 3）
@@ -67,9 +68,8 @@
 |---|---|---|---|
 | `01-分词.md` | 文字怎么切成 token，词表怎么定 | `tokenizer-bpe`、`tokenizer-zh-cost`、`tokenizer-zh-cover`、`pinyin-syllable` | 手推 BPE 的十步合并；解释模型为什么数不清 strawberry 里有几个 r；用覆盖率与压缩率解释各语言词表为什么落在同一量级 |
 | `02-向量从哪来.md` | token ID 怎么变成有语义的向量 | `embedding-lookup`、`embedding-kingqueen`、`embedding-dim` | 说清矩阵形状与参数量；解释 768 这一维是谁定的；解释“国王 − 男人 + 女人”为什么落在王后附近；说清稀疏更新为什么让冷门词学不好 |
-| `03-位置编码.md` | 为什么需要位置信息，RoPE 在做什么 | `position-permute`、`position-rope` | 用交换实验证明注意力本身无序；手推二维 RoPE 的内积等于 cos((n−m)θ) |
-| `04-语言模型的目标.md` | 为什么“预测下一个词”能带来智能 | `lm-shift`、`lm-sampling` | 写出自回归分解式；说清错位一位怎么把一个窗口变成上万个样本；把采样参数调成想要的效果 |
-| `05-动手：从n-gram到神经语言模型.md` | 亲手跑一个最小的语言模型 | `char-lm-overfit`、`char-lm-data` | 实测 n-gram 与神经 LM 的困惑度差距；判断什么时候必须早停 |
+| `03-语言模型的目标.md` | 为什么“预测下一个词”能带来智能 | `lm-machine`、`lm-shift`、`lm-sampling` | 说清“语言模型是 token 概率机”的输入输出；写出自回归分解式；说清错位一位怎么把一个窗口变成上万个样本；把采样参数调成想要的效果 |
+| `04-动手：从n-gram到神经语言模型.md` | 亲手跑一个最小的语言模型 | `char-lm-overfit`、`char-lm-data` | 实测 n-gram 与神经 LM 的困惑度差距；判断什么时候必须早停 |
 
 图都在 `../assets/`，正文引用 `.svg`，同名 `.png` 供直接查看。
 
@@ -79,8 +79,10 @@
 |---|---|---|
 | softmax、交叉熵、困惑度的原理 | `../00-foundations/03`、`../00-foundations/04` | 已讲透，这里只讲“在语言模型里怎么读这些数” |
 | 梯度、反向传播、网络怎么叠 | `../00-foundations/05`–`07` | 这里只负责把零件拼起来跑一次 |
-| 注意力机制本身 | `../20-transformer` | 属于下一层，这里只需要知道“它要吃 n × d 的矩阵” |
+| 注意力机制本身 | `../20-transformer/01-注意力.md` | 属于下一层，这里只需要知道“它要吃 n × d 的矩阵” |
+| 位置编码 | `../20-transformer/02-位置编码.md` | 它补的是“注意力不数第几个”，没有注意力就没有这个缺口 |
 | 静态词向量 vs 上下文向量 | 本层 `02` 提一句，深入在 `../20-transformer` | 它本质是注意力带来的效果 |
+| 因果掩码 | `../20-transformer/04-掩码.md`（待写） | 本层 `03` 只交代为什么不能偷看后面 |
 | 预训练的数据工程、Scaling Law | `../30-training` | 那是“怎么把这件事做到千亿规模”，本层只讲“为什么这个目标成立” |
 | 曝光偏差怎么缓解 | 本层 `04` 只点出机制 | 缓解手段属于阶段 4 |
 
@@ -89,7 +91,6 @@
 - [ ] 能画出上面那张全景图，并说出每一步的张量形状
 - [ ] 给定 10 个词的小语料，能手算 BPE 的前两步合并
 - [ ] 能算出“词表 5 万、维度 768”的 embedding 层有多少参数，占 GPT-2 的多少比例
-- [ ] 能手推二维 RoPE 的内积，并解释它为什么只依赖距离、不依赖绝对位置
 - [ ] 能说清“输入和标签只差一位”为什么让一个 2048 的窗口产出 2047 个训练样本
 - [ ] 能写出一段 20 行的代码，从 token 序列算出下一个词的概率分布
 - [ ] 能说清“预测下一个词”这个目标的两个长处和三个根本局限
@@ -106,9 +107,10 @@
 | `91-code/make_pinyin_syllable_figure.py` | 出 `assets/pinyin-syllable`（400 个读音格 vs 6763 个字的实算） |
 | `91-code/make_embedding_figures.py` | 出 `assets/embedding-lookup`、`assets/embedding-kingqueen` |
 | `91-code/make_embedding_dim_figure.py` | 出 `assets/embedding-dim`（维度 d 从哪来：头数 × 每头宽度、d ∝ 参数^(1/3)） |
-| `91-code/make_position_figures.py` | 出 `assets/position-permute`、`assets/position-rope` |
-| `91-code/make_lm_objective_figures.py` | 出 `assets/lm-shift`、`assets/lm-sampling` |
+| `91-code/make_lm_objective_figures.py` | 出 `assets/lm-machine`（概率机：n 排输出 + 50257 维摊开）、`assets/lm-shift`、`assets/lm-sampling` |
 | `91-code/make_char_lm_figures.py` | 出 `assets/char-lm-overfit`、`assets/char-lm-data` |
+
+位置编码的三份脚本（`position_demo.py`、`make_position_figures.py`、`make_position_schemes_figure.py`）也在 `91-code/` 里，但它们服务的是阶段 3 的 `../20-transformer/02-位置编码.md`。
 
 出图脚本一般同时写 PNG 和 SVG（`switch_figure_format.py` 可批量切换格式）；正文里的数都来自上面两个 demo 脚本的真实输出。
 
