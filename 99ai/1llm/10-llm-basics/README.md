@@ -65,8 +65,8 @@
 
 | 文件 | 回答什么问题 | 主图 | 读完你应该能 |
 |---|---|---|---|
-| `01-分词.md` | 文字怎么切成 token，词表怎么定 | `tokenizer-bpe`、`tokenizer-zh-cost`、`tokenizer-zh-cover`、`pinyin-syllable` | 手推 BPE 的十步合并；解释模型为什么数不清 strawberry 里有几个 r |
-| `02-embedding原理.md` | token ID 怎么变成有语义的向量 | `embedding-lookup`、`embedding-kingqueen` | 说清矩阵形状与参数量；解释“国王 − 男人 + 女人”为什么落在王后附近；说清稀疏更新为什么让冷门词学不好 |
+| `01-分词.md` | 文字怎么切成 token，词表怎么定 | `tokenizer-bpe`、`tokenizer-zh-cost`、`tokenizer-zh-cover`、`pinyin-syllable` | 手推 BPE 的十步合并；解释模型为什么数不清 strawberry 里有几个 r；用覆盖率与压缩率解释各语言词表为什么落在同一量级 |
+| `02-embedding原理.md` | token ID 怎么变成有语义的向量 | `embedding-lookup`、`embedding-kingqueen`、`embedding-dim` | 说清矩阵形状与参数量；解释 768 这一维是谁定的；解释“国王 − 男人 + 女人”为什么落在王后附近；说清稀疏更新为什么让冷门词学不好 |
 | `03-位置编码.md` | 为什么需要位置信息，RoPE 在做什么 | `position-permute`、`position-rope` | 用交换实验证明注意力本身无序；手推二维 RoPE 的内积等于 cos((n−m)θ) |
 | `04-语言模型的目标.md` | 为什么“预测下一个词”能带来智能 | `lm-shift`、`lm-sampling` | 写出自回归分解式；说清错位一位怎么把一个窗口变成上万个样本；把采样参数调成想要的效果 |
 | `05-动手：从n-gram到神经语言模型.md` | 亲手跑一个最小的语言模型 | `char-lm-overfit`、`char-lm-data` | 实测 n-gram 与神经 LM 的困惑度差距；判断什么时候必须早停 |
@@ -105,6 +105,7 @@
 | `91-code/make_tokenizer_zh_cover_figure.py` | 出 `assets/tokenizer-zh-cover`（六个词表的汉字占比与压缩率） |
 | `91-code/make_pinyin_syllable_figure.py` | 出 `assets/pinyin-syllable`（400 个读音格 vs 6763 个字的实算） |
 | `91-code/make_embedding_figures.py` | 出 `assets/embedding-lookup`、`assets/embedding-kingqueen` |
+| `91-code/make_embedding_dim_figure.py` | 出 `assets/embedding-dim`（维度 d 从哪来：头数 × 每头宽度、d ∝ 参数^(1/3)） |
 | `91-code/make_position_figures.py` | 出 `assets/position-permute`、`assets/position-rope` |
 | `91-code/make_lm_objective_figures.py` | 出 `assets/lm-shift`、`assets/lm-sampling` |
 | `91-code/make_char_lm_figures.py` | 出 `assets/char-lm-overfit`、`assets/char-lm-data` |
