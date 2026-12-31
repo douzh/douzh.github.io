@@ -92,7 +92,7 @@ ax.add_patch(FancyBboxPatch((52, 13), 45, 15,
                             fc="#f0fff4", ec=GREEN, lw=1.6, zorder=3))
 ax.text(53.5, 23.5, "② 它不算整句话的概率", fontsize=12, color=GREEN,
         weight="bold")
-ax.text(53.5, 18.0, "把每个位置的概率乘起来才是（3.1 讲）", fontsize=10.5,
+ax.text(53.5, 18.0, "把每个位置的概率乘起来才是（3.3 讲）", fontsize=10.5,
         color="#1a202c")
 
 ax.plot([2, 98], [31.0, 31.0], ls=(0, (4, 3)), lw=1.0, color="#cbd5e0")

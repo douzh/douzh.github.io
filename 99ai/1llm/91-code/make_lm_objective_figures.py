@@ -24,7 +24,7 @@ ax.set_ylim(0, 4.72)
 ax.axis("off")
 
 chars = ["床", "前", "明", "月", "光", "，", "疑", "是"]
-labels = ["前", "明", "月", "光", "，", "疑", "是", "霜"]
+labels = ["前", "明", "月", "光", "，", "疑", "是"]
 bw, gap, x0 = 1.22, 0.10, 1.35
 yt, yb = 2.95, 1.05
 
@@ -34,8 +34,9 @@ for i, c in enumerate(chars):
                                 fc="#ebf8ff", ec=BLUE, lw=1.4))
     ax.text(x + bw / 2, yt + 0.43, c, ha="center", va="center", fontsize=14, color=INK)
 
+# 标签行整体右移一格：第 i 个标签画在第 i+1 格的位置上
 for i, c in enumerate(labels):
-    x = x0 + i * (bw + gap)
+    x = x0 + (i + 1) * (bw + gap)
     ax.add_patch(FancyBboxPatch((x, yb), bw, 0.86, boxstyle="round,pad=0.02,rounding_size=0.08",
                                 fc="#fffaf0", ec=ORANGE, lw=1.4))
     ax.text(x + bw / 2, yb + 0.43, c, ha="center", va="center", fontsize=14, color=INK)
