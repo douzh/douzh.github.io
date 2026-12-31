@@ -8,7 +8,7 @@
 
 1. **文字怎么变成 token**（编号系统）—— `01-分词.md`
 2. **token 怎么变成向量**（embedding）—— `02-向量从哪来.md`
-3. **模型到底在优化什么目标**——为什么“猜下一个词”这么蠢的任务，能长出翻译、写代码、推理 —— `03-语言模型的目标.md`
+3. **模型到底在优化什么目标**——为什么“猜下一个词”这么蠢的任务，能长出翻译、写代码、推理 —— `03-预测下一个词.md`
 
 第四篇 `04-动手：从n-gram到神经语言模型.md` 把前三篇拼成一次真能跑通的训练。
 
@@ -68,7 +68,7 @@
 |---|---|---|---|
 | `01-分词.md` | 文字怎么切成 token，词表怎么定 | `tokenizer-bpe`、`tokenizer-zh-cost`、`tokenizer-zh-cover`、`pinyin-syllable` | 手推 BPE 的十步合并；解释模型为什么数不清 strawberry 里有几个 r；用覆盖率与压缩率解释各语言词表为什么落在同一量级 |
 | `02-向量从哪来.md` | token ID 怎么变成有语义的向量 | `embedding-lookup`、`embedding-kingqueen`、`embedding-dim` | 说清矩阵形状与参数量；解释 768 这一维是谁定的；解释“国王 − 男人 + 女人”为什么落在王后附近；说清稀疏更新为什么让冷门词学不好 |
-| `03-语言模型的目标.md` | 为什么“预测下一个词”能带来智能 | `lm-machine`、`lm-shift`、`lm-sampling` | 说清“语言模型是 token 概率机”的输入输出；写出自回归分解式；说清错位一位怎么把一个窗口变成上万个样本；把采样参数调成想要的效果 |
+| `03-预测下一个词.md` | 为什么“猜下一个词”这么蠢的任务能带来智能 | `lm-device`、`lm-two-probs`、`lm-machine`、`lm-shift`、`lm-sampling` | 说清“语言模型是 token 概率机”的输入输出；分开讲“模型直接给的一排概率”和“乘出来的整句概率”；写出自回归分解式；说清错位一位怎么把一个窗口变成上万个样本；说清一次 step 动什么、为什么按验证损失停；把采样参数调成想要的效果 |
 | `04-动手：从n-gram到神经语言模型.md` | 亲手跑一个最小的语言模型 | `char-lm-overfit`、`char-lm-data` | 实测 n-gram 与神经 LM 的困惑度差距；判断什么时候必须早停 |
 
 图都在 `../assets/`，正文引用 `.svg`，同名 `.png` 供直接查看。
@@ -108,6 +108,8 @@
 | `91-code/make_embedding_figures.py` | 出 `assets/embedding-lookup`、`assets/embedding-kingqueen` |
 | `91-code/make_embedding_dim_figure.py` | 出 `assets/embedding-dim`（维度 d 从哪来：头数 × 每头宽度、d ∝ 参数^(1/3)） |
 | `91-code/make_lm_objective_figures.py` | 出 `assets/lm-machine`（概率机：n 排输出 + 50257 维摊开）、`assets/lm-shift`、`assets/lm-sampling` |
+| `91-code/make_two_probs_figure.py` | 出 `assets/lm-two-probs`（上半模型给的、下半乘出来的），`03` 篇区分两样概率的图 |
+| `91-code/make_lm_device_figure.py` | 出 `assets/lm-device`（上图：进料 n 个 token、机器、出料一排概率、两个“不负责”） |
 | `91-code/make_char_lm_figures.py` | 出 `assets/char-lm-overfit`、`assets/char-lm-data` |
 
 位置编码的三份脚本（`position_demo.py`、`make_position_figures.py`、`make_position_schemes_figure.py`）也在 `91-code/` 里，但它们服务的是阶段 3 的 `../20-transformer/02-位置编码.md`。
